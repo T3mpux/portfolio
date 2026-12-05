@@ -91,25 +91,11 @@ Open `http://localhost:3000`.
 
 For Vercel, import this GitHub repository and set the project root directory to `demo-3-ai-chatbot`.
 
-## Portfolio Case Study
-
-### Problem
-
-Small business owners often have unclear offers, weak lead capture flows, and no simple way to turn website visitors into potential clients.
-
-### Solution
-
-This demo presents a clean landing page with a focused offer, structured sections, social proof, FAQ, and a lead capture form.
-
-### Result
-
-The final page demonstrates how a small business or coach can present their offer clearly and collect leads through a simple conversion-focused page.
-
 ## Demo 4: Sereno — Cinematic Property Tour
 
 A single-page cinematic tour of a fictional modern villa near Urla, İzmir. The video is never "played" — **scroll position is mapped to `video.currentTime`**, so the page advances like a film reel while the camera walks through the house: drone over the olive grove → entrance hall → living room → kitchen → master suite → pool.
 
-**Live demo:** https://demo-4-rezidans.vercel.app _(deployed by the site owner)_
+**Live demo:** https://t3mpux.github.io/portfolio/
 
 ### Key Features
 
@@ -157,6 +143,15 @@ npm run dev
 Open `http://localhost:3000`.
 
 For Vercel, import this GitHub repository and set the project root directory to `demo-4-rezidans`.
+
+For a static build (folder upload or GitHub Pages):
+
+```bash
+STATIC_EXPORT=1 BASE_PATH=/portfolio NEXT_PUBLIC_BASE_PATH=/portfolio npm run build
+# output in ./out
+```
+
+GitHub Pages deployment is automated by `.github/workflows/pages-demo4.yml`.
 
 ### Note on the footage
 
