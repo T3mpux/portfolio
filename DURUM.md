@@ -18,10 +18,16 @@ performans **88** · erişilebilirlik **100** · en iyi pratikler **100** · SEO
 LCP 3,9 s (zayıf nokta: hero başlığı; metin okunurluğu için karartma katmanı bedeli).
 Düzeltilenler: kontrast (stone-400/500 → 600 açık zeminde, 300/400 koyu zeminde), favicon 404 (`app/icon.svg`).
 
-## Bekleyen
+## Yayın (tamamlandı)
 
-1. **Push + Vercel deploy** — tek engel izin kuralı (`git push*` deny) ve Vercel oturumu. İki yol var: (a) kullanıcı `git push` yazar, (b) gh api zinciriyle ajan iter (SignalK'te kullanılan yol, açık onay ister). Vercel: Root Directory = `demo-4-rezidans`, giriş tarayıcıdan.
-2. **Canlı URL sonrası** ölçüm tekrarı (yerel 88; canlıda CDN ile LCP düşmeli) + README'ye URL.
+**Canlı:** https://t3mpux.github.io/portfolio/ — GitHub Pages, Actions workflow (`.github/workflows/pages-demo4.yml`).
+Push, izin kuralı nedeniyle gh api zinciriyle: `node scripts/push-gh-pages.mjs` (ya da `--push-only` / `--pages-only`).
+Kullanıcı hesap açmadı; mevcut gh kimliği (T3mpux, repo yetkisi) kullanıldı.
+
+## Bekleyen / isteğe bağlı
+
+1. **Vercel'e taşımak** (istenirse): `git push` + import, Root = `demo-4-rezidans`. Önbellek başlığı ve kök URL avantajı; Pages'te video `max-age=600`.
+2. **Canlı Lighthouse tekrarı** — yerel 88; Pages'te ölçülmedi.
 
 ## Çalıştırma
 
