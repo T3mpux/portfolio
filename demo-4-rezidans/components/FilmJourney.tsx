@@ -256,7 +256,7 @@ export default function FilmJourney({ duration }: Props) {
         {/* okunabilirlik için katmanlar — metinlerin olduğu alt bölgede daha güçlü */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-stone-950/45 via-transparent to-stone-950/55" />
         {/* üst şerit: açık sahnelerde (havuz, mutfak) marka ve menü okunur kalsın */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-stone-950/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-stone-950/70 via-stone-950/30 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_55%,rgba(12,10,9,0.22)_100%)]" />
         {/* metin bloğunun arkasında hafif karartma */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-stone-950/62 via-stone-950/18 to-transparent" />
@@ -266,7 +266,7 @@ export default function FilmJourney({ duration }: Props) {
           <a href="#ust" className="font-serif text-lg tracking-[0.28em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] md:text-xl">
             SERENO
           </a>
-          <nav className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.28em] text-white/80 md:flex">
+          <nav className="hidden items-center gap-8 text-[11px] uppercase tracking-[0.28em] text-white/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.65)] md:flex">
             <span>Urla</span>
             <span>2026</span>
             <a href="#iletisim" className="text-white/85 underline-offset-8 hover:underline">
