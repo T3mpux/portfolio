@@ -1,0 +1,60 @@
+name: Deploy demo 4 (Sereno) to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo-4-rezidans/**"
+      - ".github/workflows/pages-demo4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-demo4
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo-4-rezidans/package-lock.json
+
+      - name: Install
+        working-directory: demo-4-rezidans
+        run: npm ci
+
+      - name: Build static export for /portfolio/
+        working-directory: demo-4-rezidans
+        env:
+          STATIC_EXPORT: "1"
+          BASE_PATH: /portfolio
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+        run: |
+          npm run build
+          touch out/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo-4-rezidans/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
